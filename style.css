@@ -1,0 +1,152 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#07111f;
+    color:white;
+    font-family:Arial;
+}
+
+.container{
+    width:92%;
+    margin:auto;
+    padding:30px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:50px;
+    color:#38bdf8;
+}
+
+.header p{
+    color:#94a3b8;
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* SEARCH */
+
+.search-box{
+    background:#111827;
+    padding:30px;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+input{
+    width:320px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#1e293b;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+    background:#38bdf8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+/* RESULT */
+
+.result-box{
+    margin-top:40px;
+    background:#111827;
+    padding:30px;
+    border-radius:20px;
+}
+
+/* COMPANY BOX */
+
+.company-box{
+    background:#1e293b;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.company-box h2{
+    color:#38bdf8;
+    font-size:36px;
+}
+
+.company-box p{
+    color:#94a3b8;
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+}
+
+.card{
+    background:#1e293b;
+    padding:24px;
+    border-radius:16px;
+}
+
+.card h3{
+    color:#38bdf8;
+    margin-bottom:12px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* ERROR */
+
+.error{
+    background:#7f1d1d;
+    padding:20px;
+    margin-top:30px;
+    border-radius:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .header h1{
+        font-size:34px;
+    }
+
+    .card p{
+        font-size:22px;
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+
+}

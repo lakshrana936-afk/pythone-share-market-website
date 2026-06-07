@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Stock Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>📈 AI Stock Analyzer</h1>
+
+        <p>
+            Professional Trading Analysis
+        </p>
+
+    </div>
+
+    <!-- SEARCH -->
+
+    <form method="POST">
+
+        <div class="search-box">
+
+            <input type="text"
+                   name="stock"
+                   placeholder="Enter Stock / Crypto Name"
+                   required>
+
+            <button type="submit">
+
+                Analyze
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <!-- RESULT -->
+
+    {% if result %}
+
+        {% if result.error %}
+
+            <div class="error">
+
+                {{ result.error }}
+
+            </div>
+
+        {% else %}
+
+        <div class="result-box">
+
+            <!-- COMPANY BOX -->
+
+            <div class="company-box">
+
+                <h2>{{ result.company }}</h2>
+
+                <p>{{ result.symbol }}</p>
+
+            </div>
+
+            <!-- GRID -->
+
+            <div class="grid">
+
+                <div class="card">
+                    <h3>💰 Current Price</h3>
+                    <p>₹{{ result.price }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Price Change</h3>
+                    <p>{{ result.change_percent }}%</p>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Trend</h3>
+                    <p>{{ result.trend }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🤖 Signal</h3>
+                    <p>{{ result.signal }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🧠 Probability</h3>
+                    <p>{{ result.probability }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🟢 Entry Price</h3>
+                    <p>{{ result.entry }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🔴 Exit Price</h3>
+                    <p>{{ result.exit_price }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🛑 Stop Loss</h3>
+                    <p>{{ result.stoploss }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Target 1</h3>
+                    <p>{{ result.target1 }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🚀 Target 2</h3>
+                    <p>{{ result.target2 }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📊 RSI</h3>
+                    <p>{{ result.rsi }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📈 20 DMA</h3>
+                    <p>{{ result.ma20 }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📉 50 DMA</h3>
+                    <p>{{ result.ma50 }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📈 High</h3>
+                    <p>{{ result.high }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>📉 Low</h3>
+                    <p>{{ result.low }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Volume</h3>
+                    <p>{{ result.volume }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
